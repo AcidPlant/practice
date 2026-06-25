@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { Plus, Trash2, Copy, Check, Loader2 } from "lucide-react";
 import { api, ApiError } from "../api/client.js";
 
@@ -10,7 +9,6 @@ function emptyQuestion(type) {
 }
 
 export default function BuilderPage({ forms, onCreated, showToast }) {
-  const navigate = useNavigate();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [questions, setQuestions] = useState([emptyQuestion("scale")]);

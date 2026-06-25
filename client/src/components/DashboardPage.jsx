@@ -13,8 +13,6 @@ export default function DashboardPage({ forms, activeFormId, setActiveFormId, sh
   const [logOpen, setLogOpen] = useState(false);
   const [log, setLog] = useState([]);
 
-  const activeForm = forms.find((f) => f.id === activeFormId);
-
   const loadData = useCallback(async () => {
     if (!activeFormId) return;
     setLoading(true);
