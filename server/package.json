@@ -1,0 +1,24 @@
+{
+  "name": "voice-of-client-server",
+  "version": "1.0.0",
+  "description": "ТЗ №3 — AI-аналитика обратной связи: бэкенд (Express + PostgreSQL + Gemini)",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "seed": "node src/db/seed.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "uuid": "^11.0.5",
+    "express-rate-limit": "^7.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

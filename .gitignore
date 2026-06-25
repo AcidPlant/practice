@@ -1,0 +1,23 @@
+# Зависимости
+node_modules/
+
+# Переменные окружения с секретами — НИКОГДА не коммитить
+.env
+.env.local
+server/.env
+
+# Сборки
+client/dist/
+client/build/
+
+# Логи
+*.log
+npm-debug.log*
+
+# OS / редакторы
+.DS_Store
+.vscode/
+.idea/
+
+# Данные Postgres-volume (на случай если кто-то примонтирует локально, не через named volume)
+pgdata/

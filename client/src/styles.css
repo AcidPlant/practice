@@ -1,0 +1,228 @@
+/* ===================================================================
+   Voice of Client — design tokens
+   Палитра вдохновлена бумагой для полевых заметок и архивными карточками:
+   тёплый пергамент + чернильно-синий для данных + ржавый акцент для
+   "критики"/негатива. Не кремовый+терракот и не тёмный+неон — сознательно
+   выбрана более прохладная, "архивная" гамма под тему "сбор обратной связи".
+   =================================================================== */
+
+:root {
+  --ink-900: #1c2430;       /* основной текст */
+  --ink-600: #4a5568;       /* вторичный текст */
+  --ink-400: #8a93a3;       /* подписи, плейсхолдеры */
+  --paper-0: #faf8f3;       /* фон страницы — тёплый пергамент */
+  --paper-50: #f1ede2;      /* фон карточек */
+  --paper-100: #e8e2d2;     /* границы, разделители */
+  --ink-blue: #2c4a6e;      /* акцент — "чернила", позитив/основной CTA */
+  --ink-blue-deep: #1c3450;
+  --rust: #a85d3f;          /* акцент — критика/негатив */
+  --moss: #5c7a52;          /* акцент — позитив на графиках */
+  --gold: #c08a2e;          /* акцент — нейтраль/предупреждение */
+
+  --font-display: "Fraunces", "Iowan Old Style", "Georgia", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-card: 0 1px 2px rgba(28, 36, 48, 0.06), 0 4px 12px rgba(28, 36, 48, 0.04);
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: local("Georgia");
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper-0);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; }
+
+a { color: var(--ink-blue); }
+
+button { font-family: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 14px;
+  border: 1px solid var(--paper-100);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  background: #fff;
+  color: var(--ink-900);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--ink-blue);
+  outline-offset: 1px;
+  border-color: var(--ink-blue);
+}
+
+::selection { background: var(--gold); color: #fff; }
+
+.voc-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.voc-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--paper-100);
+  background: var(--paper-0);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.voc-brand {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+.voc-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.voc-nav {
+  display: flex;
+  gap: 4px;
+  margin-left: 24px;
+}
+
+.voc-nav-link {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-600);
+  text-decoration: none;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.voc-nav-link:hover { background: var(--paper-50); }
+.voc-nav-link.active { background: var(--ink-blue); color: #fff; }
+
+.voc-main {
+  flex: 1;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 28px 64px;
+}
+
+.voc-card {
+  background: #fff;
+  border: 1px solid var(--paper-100);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 22px;
+}
+
+.voc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: filter 0.12s ease;
+}
+.voc-btn:hover { filter: brightness(0.95); }
+.voc-btn-primary { background: var(--ink-blue); color: #fff; }
+.voc-btn-secondary { background: var(--paper-50); color: var(--ink-900); border-color: var(--paper-100); }
+.voc-btn-ghost { background: transparent; color: var(--ink-600); }
+.voc-btn-danger { background: #fff; color: var(--rust); border-color: var(--rust); }
+
+.voc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.voc-badge-positive { background: rgba(92, 122, 82, 0.12); color: var(--moss); }
+.voc-badge-neutral { background: rgba(192, 138, 46, 0.12); color: var(--gold); }
+.voc-badge-negative { background: rgba(168, 93, 63, 0.12); color: var(--rust); }
+
+.voc-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--ink-900);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  box-shadow: var(--shadow-card);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: voc-toast-in 0.18s ease;
+}
+@keyframes voc-toast-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.voc-spin { animation: voc-spin 0.9s linear infinite; }
+@keyframes voc-spin { to { transform: rotate(360deg); } }
+
+.voc-empty {
+  text-align: center;
+  padding: 56px 24px;
+  color: var(--ink-400);
+}
+
+/* Сигнатурный элемент: "архивный штамп" статуса сводки — выглядит как
+   проставленная печать на карточке отчёта, отсылает к теме "обработки
+   и анализа большого числа форм" без клише дашборда. */
+.voc-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-blue);
+  border: 1.5px solid var(--ink-blue);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  transform: rotate(-1.5deg);
+}
+
+@media (max-width: 720px) {
+  .voc-main { padding: 20px 16px 48px; }
+  .voc-topbar { padding: 12px 16px; flex-wrap: wrap; }
+  .voc-nav { margin-left: 0; width: 100%; }
+}
